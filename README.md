@@ -1,5 +1,7 @@
 # prefectures-tea-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-carrabre-prefectures-tea-mcp-b4b0487f/badge.svg)](https://www.tensorblock.co/mcp/servers/github-carrabre-prefectures-tea-mcp-b4b0487f)
+
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 A free **Model Context Protocol (MCP) server**, command-line tool and **Agent Skill** for four things people keep asking AI assistants about tea:
