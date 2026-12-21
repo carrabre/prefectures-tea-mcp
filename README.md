@@ -1,0 +1,154 @@
+# prefectures-tea-mcp
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
+A free **Model Context Protocol (MCP) server**, command-line tool and **Agent Skill** for four things people keep asking AI assistants about tea:
+
+- **Caffeine half-life and bedtime cutoffs.** How much caffeine is still in your body at bedtime, and the latest time you can have that coffee, matcha or hojicha.
+- **Japanese tea brewing.** Exact temperature, leaf grams and 1st/2nd/3rd infusion times for sencha, gyokuro, kabusecha, hojicha, genmaicha, kukicha, matcha, kamairicha, bancha, mugicha and more.
+- **Kanji label decoding.** Read a Japanese tea packet: 深蒸し煎茶, 一番茶, 玉露, 宇治茶, 鹿児島県産, 賞味期限 令和9年3月.
+- **Official MAFF tea production data.** Prefecture rankings 2015–2025, national output back to 1926, Kagoshima overtaking Shizuoka and the tencha (matcha) boom.
+
+No API key, no account, no network access and **no dependencies**. Everything runs locally on Node.js 20+ from a data snapshot of [prefecturestea.com](https://www.prefecturestea.com), whose calculators and sources it shares.
+
+## Quick start
+
+```bash
+npx -y github:carrabre/prefectures-tea-mcp            # starts the MCP server on stdio
+npx -y github:carrabre/prefectures-tea-mcp caffeine -d coffee@08:00 -d matcha@14:00
+```
+
+Or clone it: `node index.mjs` starts the same server (there is nothing to install).
+
+### Add it to your AI client
+
+**Claude Desktop** (`claude_desktop_config.json`), **Cursor** (`.cursor/mcp.json`), **Windsurf**, **VS Code** and most other clients use the same block:
+
+```json
+{
+  "mcpServers": {
+    "prefectures-tea": {
+      "command": "npx",
+      "args": ["-y", "github:carrabre/prefectures-tea-mcp"]
+    }
+  }
+}
+```
+
+**Claude Code**
+
+```bash
+claude mcp add prefectures-tea -- npx -y github:carrabre/prefectures-tea-mcp
+```
+
+**Codex CLI** (`~/.codex/config.toml`)
+
+```toml
+[mcp_servers.prefectures-tea]
+command = "npx"
+args = ["-y", "github:carrabre/prefectures-tea-mcp"]
+```
+
+**From a local clone**, point any client at `node /path/to/prefectures-tea-mcp/index.mjs serve`.
+
+## Tools
+
+| Tool | What it answers |
+| --- | --- |
+| `calculate_caffeine_cutoff` | Drinks + clock times + bedtime + half-life → mg left at bedtime (with EFSA's fast 2 h and slow 8 h bounds), the latest time for each drink, when your total drops under a cap, and the latest time for one more drink. 27 presets: coffee, espresso, cold brew, matcha, sencha, gyokuro, hojicha, genmaicha, bancha, kukicha, oolong, black tea, Oi Ocha, Ayataka, mugicha… or any custom mg. |
+| `get_japanese_tea_brew_guide` | Temperature in °C and °F, grams and teaspoons of leaf for your water volume, steep time and temperature for infusions 1–3, caffeine and a tip. 21 teas. |
+| `decode_japanese_tea_label` | Kanji/kana packet text → kana, romaji, English meaning and buying tip, plus packet lines: best-before dates (including Reiwa years), ingredient lists, net weights, bottle caffeine. 90-term glossary, 47 prefectures. |
+| `calculate_matcha_ratio` | Usucha, koicha, iced latte, hot latte, cold-whisk latte and matcha tonic: grams, teaspoons, chashaku scoops, water, milk, ice and tonic in ml, caffeine, method steps. |
+| `compare_japanese_teas` | Two or three teas (or tea vs. drip coffee): flavor radar, caffeine, L-theanine, brew temperature, shading and processing. |
+| `japan_tea_production_stats` | MAFF crop statistics: `overview`, `ranking`, `prefecture`, `kagoshima_vs_shizuoka`, `national_trend` (1926–2025), `tencha`, `first_flush`. |
+
+Every result returns readable text plus `structuredContent` JSON, and links to the matching interactive page:
+
+| Tool | Page |
+| --- | --- |
+| `calculate_caffeine_cutoff` | <https://www.prefecturestea.com/caffeine-half-life-calculator> |
+| `get_japanese_tea_brew_guide` | <https://www.prefecturestea.com/japanese-tea-brew-calculator> |
+| `decode_japanese_tea_label` | <https://www.prefecturestea.com/japanese-tea-label-decoder> |
+| `calculate_matcha_ratio` | <https://www.prefecturestea.com/matcha-ratio-calculator> |
+| `compare_japanese_teas` | <https://www.prefecturestea.com/compare-japanese-teas> |
+| `japan_tea_production_stats` | <https://www.prefecturestea.com/data/japanese-tea-production> |
+
+All tools are read-only and offline (`readOnlyHint: true`, `openWorldHint: false`).
+
+### Example
+
+> *"I had a coffee at 8 and a matcha at 2. Bedtime is 11. Can I still have a hojicha?"*
+
+```text
+$ npx -y github:carrabre/prefectures-tea-mcp caffeine -d coffee@08:00 -d matcha@14:00 --next hojicha
+Caffeine at bedtime (11:00 PM): ~21 mg with a 4 h half-life (3 mg if fast at 2 h, 55 mg if slow at 8 h). …
+- 08:00 Drip Coffee (8 fl oz), 95 mg: 7.1 mg left at bedtime. Latest if alone: 3:17 PM (7.7 h before bed).
+- 14:00 Matcha Usucha (2 g), 64 mg: 13.5 mg left at bedtime. Latest if alone: 5:34 PM (5.4 h before bed).
+Latest time for Hojicha (200 ml) (40 mg) to stay under 25 mg at bedtime: 10:22 AM …
+```
+
+```text
+$ npx -y github:carrabre/prefectures-tea-mcp decode "深蒸し煎茶 一番茶 鹿児島県産"
+- 深蒸し茶 (ふかむしちゃ · Fukamushi-cha): Deep-steamed green tea. Steamed 2–3 times longer …
+- 煎茶 (せんちゃ · Sencha): Steamed sun-grown green tea. …
+- 一番茶 (いちばんちゃ · Ichibancha): First flush (spring harvest). …
+- 鹿児島県 (Kagoshima): Kagoshima Prefecture. … produced 30,000 t of aracha (rank 1, 39.9% of Japan).
+```
+
+## CLI
+
+```text
+prefectures-tea-mcp caffeine -d coffee@08:00 -d 80mg@14:00 [-b 23:00] [--half-life 4] [--cap 25] [--next hojicha]
+prefectures-tea-mcp brew gyokuro --water 150
+prefectures-tea-mcp decode "賞味期限 令和9年3月"
+prefectures-tea-mcp matcha --mode iced-latte --oz 12 --strength bold --milk oat
+prefectures-tea-mcp compare gyokuro sencha coffee
+prefectures-tea-mcp stats kagoshima_vs_shizuoka
+prefectures-tea-mcp stats prefecture --prefecture 鹿児島
+prefectures-tea-mcp call japan_tea_production_stats '{"view":"tencha"}'
+```
+
+Add `--json` to any command for the structured result.
+
+## Agent Skill
+
+[`SKILL.md`](SKILL.md) is an [Agent Skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) that teaches Claude and other skill-aware agents when to use these tools, how to phrase caffeine advice responsibly and how to cite the numbers. Copy the folder into `~/.claude/skills/prefectures-tea/` or install it with `npx skills add carrabre/prefectures-tea-mcp`.
+
+## Data and accuracy
+
+Every figure is generated from the same modules that power prefecturestea.com, snapshot of 2026-12-20, and is covered by tests (`npm test`) that assert published reference values and compare the cutoff maths against the site's own implementation.
+
+| Data | Source |
+| --- | --- |
+| Caffeine in Japanese green tea, hojicha, genmaicha, oolong, black tea, drip coffee reference | MAFF (農林水産省) reference brews, e.g. sencha ≈ 20 mg/100 ml, gyokuro ≈ 160 mg/100 ml |
+| Matcha caffeine, 32 mg per gram of powder | MEXT Standard Tables of Food Composition in Japan (item 16035) |
+| Drip coffee, espresso | USDA Standard Reference SR28 (items 14209 and 14210) |
+| Caffeine half-life 2–8 h (average 4 h), 100 mg single dose near bedtime | EFSA Scientific Opinion on the safety of caffeine (2015) |
+| Sleep impact of caffeine 6 h before bed | Drake et al., *J Clin Sleep Med* 2013 |
+| Half-life ≈ 10.5 h in late pregnancy | Knutti et al., *Eur J Clin Pharmacol* 1982 |
+| Kukicha caffeine | Friedman et al., *J Food Sci* 2005 |
+| Production tonnage, area, first flush | MAFF crop statistics (作物統計) via e-Stat, [Public Data License 1.0](https://www.digital.go.jp/resources/open_data/public_data_license_v1.0) |
+| Tencha survey, Kyoto prices | National tea producers' federation survey as reproduced by MAFF, Kyoto, Mie and Aichi prefectures |
+| Brewing ratios, temperatures and times | Prefectures Tea brewing table ([CC BY 4.0](https://www.prefecturestea.com/data/japanese-tea-brewing.csv)) |
+
+Limits worth knowing:
+
+- The caffeine model is a single-compartment exponential decay with instant absorption: `remaining = Σ mg × 0.5^(hours ÷ half-life)`. Real absorption takes 15–45 minutes and half-life varies with pregnancy, medication, smoking and liver function. **It is educational, not medical advice.**
+- Matcha L-theanine uses an illustrative 17 mg/g and is labelled as such. Measured values vary widely.
+- Tencha tonnage is not part of MAFF's national tables. Coverage of the producers' survey varies by year, so use it as a trend.
+- Flavor radar scores (0–5) are editorial tasting guidance, not lab measurements.
+
+## Development
+
+```bash
+npm test          # 77 tests: stdio JSON-RPC handshake, every tool, CLI, validation
+node index.mjs tools
+```
+
+- `src/mcp.mjs`: JSON-RPC 2.0 over stdio (newline-delimited), protocol versions 2025-11-25, 2025-06-18, 2025-03-26 and 2024-11-05.
+- `src/tools/`: one file per tool. `src/vendor/`: the generated data and calculators (no imports, ~240 kB).
+- Tool input errors are returned as `isError: true` results so the model can correct itself. Unknown tools and methods use JSON-RPC errors.
+
+## License
+
+Code: [MIT](LICENSE). Data attribution: Prefectures Tea ([prefecturestea.com](https://www.prefecturestea.com)), compiled from MAFF, MEXT, EFSA and USDA sources listed above. Brewing table CC BY 4.0, MAFF statistics under PDL 1.0.

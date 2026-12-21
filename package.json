@@ -1,0 +1,38 @@
+{
+	"name": "prefectures-tea-mcp",
+	"version": "1.0.0",
+	"description": "Free zero-key MCP server & CLI for caffeine half-life sleep cutoffs, Japanese tea brewing, kanji label decoding & MAFF open data",
+	"keywords": [
+		"mcp",
+		"mcp-server",
+		"model-context-protocol",
+		"claude",
+		"ai-agents",
+		"caffeine",
+		"caffeine-half-life",
+		"japanese-tea",
+		"matcha",
+		"kanji",
+		"open-data",
+		"cli",
+		"agent-skill"
+	],
+	"homepage": "https://www.prefecturestea.com/japanese-tea-tools",
+	"repository": { "type": "git", "url": "git+https://github.com/carrabre/prefectures-tea-mcp.git" },
+	"bugs": { "url": "https://github.com/carrabre/prefectures-tea-mcp/issues" },
+	"license": "MIT",
+	"author": "Prefectures Tea (https://www.prefecturestea.com)",
+	"type": "module",
+	"main": "./src/lib.mjs",
+	"exports": {
+		".": "./src/lib.mjs",
+		"./package.json": "./package.json"
+	},
+	"bin": { "prefectures-tea-mcp": "./index.mjs" },
+	"files": ["index.mjs", "src", "SKILL.md", "README.md", "LICENSE"],
+	"engines": { "node": ">=20" },
+	"scripts": {
+		"start": "node index.mjs serve",
+		"test": "node --test"
+	}
+}
