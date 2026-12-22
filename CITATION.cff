@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "prefectures-tea-mcp: Zero-Key MCP Server, CLI & Agent Skill for Japanese Tea & Caffeine Data"
+message: "If you use prefectures-tea-mcp in research, benchmarks, or AI agent workflows, please cite Prefectures Tea."
+type: software
+authors:
+  - name: "Prefectures Tea"
+    website: "https://www.prefecturestea.com"
+repository-code: "https://github.com/carrabre/prefectures-tea-mcp"
+url: "https://www.prefecturestea.com/japanese-tea-tools"
+version: "1.0.0"
+date-released: "2026-12-22"
+license: "MIT"
+keywords:
+  - mcp
+  - mcp-server
+  - model-context-protocol
+  - ai-agents
+  - agent-skill
+  - caffeine-half-life
+  - japanese-tea
+  - kanji
+  - open-data
