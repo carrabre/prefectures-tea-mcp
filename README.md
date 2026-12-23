@@ -168,3 +168,26 @@ node index.mjs tools
 ## License
 
 Code: [MIT](LICENSE). Data attribution: Prefectures Tea ([prefecturestea.com](https://www.prefecturestea.com)), compiled from MAFF, MEXT, EFSA and USDA sources listed above. Brewing table CC BY 4.0, MAFF statistics under PDL 1.0. Citation metadata: [`CITATION.cff`](CITATION.cff).
+
+## Prefectures Tea Open-Data & CC0 Repository Network (16 Public Repos)
+
+All datasets and printable libraries below are free, open-licensed (`CC0 1.0` or `CC BY 4.0`), and directly backed by live interactive tools and machine-readable endpoints at [prefecturestea.com/data](https://www.prefecturestea.com/data) and [prefecturestea.com/llms.txt](https://www.prefecturestea.com/llms.txt):
+
+### Japan Maps, Patterns, Calendars & Language Study (CC0 / Open Data)
+- **[japan-47-prefectures-cc0-maps](https://github.com/carrabre/japan-47-prefectures-cc0-maps)** — 47 prefectures CSV/JSON/GeoJSON, 81 printable maps & 47 outlines ([Printable Maps](https://www.prefecturestea.com/printable-japan-map) · [Excel](https://www.prefecturestea.com/japan-map-excel) · [PowerPoint](https://www.prefecturestea.com/japan-map-powerpoint) · [3D STL](https://www.prefecturestea.com/japan-map-stl) · [GeoJSON](https://www.prefecturestea.com/japan-map-geojson) · [Map Maker](https://www.prefecturestea.com/japan-map-maker))
+- **[japanese-traditional-patterns-cc0-svg](https://github.com/carrabre/japanese-traditional-patterns-cc0-svg)** — 27 seamless traditional Japanese *wagara* CC0 SVG & PNG tiles ([Live Customizer](https://www.prefecturestea.com/japanese-patterns))
+- **[japan-2027-holidays-and-sakura-open-data](https://github.com/carrabre/japan-2027-holidays-and-sakura-open-data)** — Verified 2027 (Reiwa 9) holidays, 24 *sekki*, era table (1868–2035), and JMC 2027 sakura forecast CSV/ICS/PDF ([2027 Calendar](https://www.prefecturestea.com/printable-2027-japan-calendar) · [Era Converter](https://www.prefecturestea.com/japanese-era-year-converter) · [Sakura 2027 Planner](https://www.prefecturestea.com/japan-sakura-tea-travel-2027) · [47-City Trip Dates](https://www.prefecturestea.com/japan-trip-dates))
+- **[japanese-hiragana-katakana-kanji-cc0-charts](https://github.com/carrabre/japanese-hiragana-katakana-kanji-cc0-charts)** — Printable Hiragana, Katakana & Tea/Food Kanji CC0 PDF/PNG/SVG + Anki CSV ([Live Charts](https://www.prefecturestea.com/printable-japanese-kana-kanji-charts))
+- **[japanese-tea-kanji-anki](https://github.com/carrabre/japanese-tea-kanji-anki)** — Japanese tea & *konbini* label kanji Anki deck ([Label Quiz](https://www.prefecturestea.com/japanese-tea-label-quiz))
+
+### Caffeine, Tea Brewing, Safety & Open Science
+- **[caffeine-reference-charts-cc0](https://github.com/carrabre/caffeine-reference-charts-cc0)** — Printable Coffee vs. Tea, FDA/EFSA/ACOG safe limits, and 5-hour bedtime cutoff CC0 posters & CSV ([Live Charts](https://www.prefecturestea.com/printable-caffeine-charts))
+- **[caffeine-half-life-and-sleep-data](https://github.com/carrabre/caffeine-half-life-and-sleep-data)** — Pharmacokinetic caffeine decay & sleep cutoffs ([Half-Life Calculator](https://www.prefecturestea.com/caffeine-half-life-calculator))
+- **[tea-bag-material-disclosures-open-data](https://github.com/carrabre/tea-bag-material-disclosures-open-data)** — 36 dated brand tea bag material disclosures & 10 matcha regulatory benchmarks ([Tea Bag Checker](https://www.prefecturestea.com/tea-bag-microplastics-checker) · [Matcha Safety Checker](https://www.prefecturestea.com/matcha-safety-checker))
+- **[japanese-tea-printable-charts-and-glossary](https://github.com/carrabre/japanese-tea-printable-charts-and-glossary)** — 10 metric & US printable tea posters, flavor wheel, harvest calendar & glossary CSV ([Printable Tea Charts](https://www.prefecturestea.com/printable-tea-charts))
+- **[japanese-tea-brewing-and-caffeine-data](https://github.com/carrabre/japanese-tea-brewing-and-caffeine-data)** — MAFF/MEXT brewing & caffeine tables ([Brew Calculator](https://www.prefecturestea.com/japanese-tea-brew-calculator) · [Café Matcha Customizer](https://www.prefecturestea.com/cafe-matcha-customizer))
+- **[japanese-tea-production-data](https://github.com/carrabre/japanese-tea-production-data)** — MAFF 2015–2025 prefecture tea production & tencha statistics ([Production Hub](https://www.prefecturestea.com/data/japanese-tea-production))
+- **[japan-tea-regions-geo-data](https://github.com/carrabre/japan-tea-regions-geo-data)** — 17 Japanese tea regions GeoJSON & CSV ([Interactive Tea Map](https://www.prefecturestea.com/japanese-tea-map))
+- **[japan-konbini-tea-pocket-guide](https://github.com/carrabre/japan-konbini-tea-pocket-guide)** — Japan convenience store unsweetened tea pocket guide ([Bottled Tea Guide](https://www.prefecturestea.com/learn/japanese-bottled-tea-guide))
+- **[coffee-to-matcha-21-day-taper](https://github.com/carrabre/coffee-to-matcha-21-day-taper)** — 21-day caffeine taper schedules ([Switch Planner](https://www.prefecturestea.com/coffee-to-matcha-switch-planner))
+- **[japanese-green-tea-cafe-operations-kit](https://github.com/carrabre/japanese-green-tea-cafe-operations-kit)** — Café brewing specs & wholesale reference ([Wholesale Hub](https://www.prefecturestea.com/wholesale))
