@@ -51,6 +51,18 @@ args = ["-y", "github:carrabre/prefectures-tea-mcp"]
 
 **From a local clone**, point any client at `node /path/to/prefectures-tea-mcp/index.mjs serve`.
 
+## Hosted Streamable HTTP MCP endpoints (no install)
+
+If your client supports remote Streamable HTTP MCP servers (authentication: none), Prefectures also hosts five read-only endpoints directly on `prefecturestea.com` (documented at [prefecturestea.com/agents](https://www.prefecturestea.com/agents) and [`ai-catalog.json`](https://www.prefecturestea.com/.well-known/ai-catalog.json)):
+
+| Endpoint | Tools | Scope |
+| --- | ---: | --- |
+| `https://www.prefecturestea.com/mcp` | 6 | Brewing plans, caffeine cutoff, café drink caffeine, kanji label decoding, matcha recipes, current teas |
+| `https://www.prefecturestea.com/mcp/tea` | 5 | Read-only Japanese tea brewing, caffeine, labels and matcha tools |
+| `https://www.prefecturestea.com/mcp/japan-maps` | 4 | Japan 47-prefecture map data and lookup tools |
+| `https://www.prefecturestea.com/mcp/japan-trip` | 21 | 2027 Japan trip dates, sakura/weather, customs, hotel & food taxes, transit and travel rules |
+| `https://www.prefecturestea.com/mcp/japan-trip-check` | 10 | Focused Japan Trip Check suite (dates, medicine, customs, hotel tax, visa/JESTA and food labels) |
+
 ## Tools
 
 | Tool | What it answers |
