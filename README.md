@@ -1,6 +1,7 @@
 # prefectures-tea-mcp
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![prefectures-tea-mcp MCP server](https://glama.ai/mcp/servers/carrabre/prefectures-tea-mcp/badges/score.svg)](https://glama.ai/mcp/servers/carrabre/prefectures-tea-mcp)
 
 A free **Model Context Protocol (MCP) server**, command-line tool and **Agent Skill** for four things people keep asking AI assistants about tea:
 
@@ -10,6 +11,13 @@ A free **Model Context Protocol (MCP) server**, command-line tool and **Agent Sk
 - **Official MAFF tea production data.** Prefecture rankings 2015–2025, national output back to 1926, Kagoshima overtaking Shizuoka and the tencha (matcha) boom.
 
 No API key, no account, no network access and **no dependencies**. Everything runs locally on Node.js 20+ from a data snapshot of [prefecturestea.com](https://www.prefecturestea.com), whose calculators and sources it shares.
+
+## Try it online
+
+Explore the [prefectures-tea-mcp listing on Glama](https://glama.ai/mcp/servers/carrabre/prefectures-tea-mcp) before installing:
+
+- Browse the server's 6 tools and check its tool definition quality score (rated A)
+- Test the server online using [MCP Inspector](https://glama.ai/mcp/inspector)
 
 ## Quick start
 
@@ -57,11 +65,11 @@ If your client supports remote Streamable HTTP MCP servers (authentication: none
 
 | Endpoint | Tools | Scope |
 | --- | ---: | --- |
-| `https://www.prefecturestea.com/mcp` | 6 | Brewing plans, caffeine cutoff, café drink caffeine, kanji label decoding, matcha recipes, current teas |
-| `https://www.prefecturestea.com/mcp/tea` | 5 | Read-only Japanese tea brewing, caffeine, labels and matcha tools |
+| `https://www.prefecturestea.com/mcp` | 8 | Brewing plans, caffeine cutoff, café drink caffeine, kanji label decoding, matcha recipes, retail & export matcha prices, current teas |
+| `https://www.prefecturestea.com/mcp/tea` | 7 | Read-only Japanese tea brewing, caffeine, labels, matcha recipes, retail & export matcha prices |
 | `https://www.prefecturestea.com/mcp/japan-maps` | 4 | Japan 47-prefecture map data and lookup tools |
-| `https://www.prefecturestea.com/mcp/japan-trip` | 21 | 2027 Japan trip dates, sakura/weather, customs, hotel & food taxes, transit and travel rules |
-| `https://www.prefecturestea.com/mcp/japan-trip-check` | 10 | Focused Japan Trip Check suite (dates, medicine, customs, hotel tax, visa/JESTA and food labels) |
+| `https://www.prefecturestea.com/mcp/japan-trip` | 23 | 2027 Japan trip dates, sakura/weather, customs, hotel & food taxes, transit, New Year 2027, budget and travel rules |
+| `https://www.prefecturestea.com/mcp/japan-trip-check` | 18 | Focused Japan Trip Check suite (dates, customs, food labels, luggage, driving, plugs, hotel tax, visa/JESTA, Mt. Fuji, drones, IC cards, tax-free, eSIM, ATMs, airport transfers, rail passes) |
 
 ## Tools
 
