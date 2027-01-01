@@ -71,6 +71,19 @@ If your client supports remote Streamable HTTP MCP servers (authentication: none
 | `https://www.prefecturestea.com/mcp/japan-trip` | 23 | 2027 Japan trip dates, sakura/weather, customs, hotel & food taxes, transit, New Year 2027, budget and travel rules |
 | `https://www.prefecturestea.com/mcp/japan-trip-check` | 18 | Focused Japan Trip Check suite (dates, customs, food labels, luggage, driving, plugs, hotel tax, visa/JESTA, Mt. Fuji, drones, IC cards, tax-free, eSIM, ATMs, airport transfers, rail passes) |
 
+### Agent Foundation (a13n) — hosted `/mcp/japan-trip`
+
+The hosted 23-tool Japan Trip endpoint (`https://www.prefecturestea.com/mcp/japan-trip`, authentication: none — separate from the local stdio tea server in this repo) is listed on [Agent Foundation](https://a13n.dev/integrations/#prefectures-japan-trip). Add it in Harness UI with:
+
+```yaml
+schema_version: "2"
+kind: mcp_server
+id: mcp-prefectures-japan-trip
+name: Prefectures Japan Trip
+transport:
+  url: https://www.prefecturestea.com/mcp/japan-trip
+```
+
 ## Tools
 
 | Tool | What it answers |
