@@ -1,5 +1,7 @@
 # prefectures-tea-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-carrabre-prefectures-tea-mcp-b4b0487f/badge.svg)](https://www.tensorblock.co/mcp/servers/github-carrabre-prefectures-tea-mcp-b4b0487f)
+
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![prefectures-tea-mcp MCP server](https://glama.ai/mcp/servers/carrabre/prefectures-tea-mcp/badges/score.svg)](https://glama.ai/mcp/servers/carrabre/prefectures-tea-mcp)
 
